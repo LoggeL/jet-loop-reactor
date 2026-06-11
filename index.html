@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strahlschlaufenreaktor — Interaktives 3D-Prozessmodell</title>
+  <meta name="description" content="Interaktives 3D-Modell eines Jet-Loop-Reaktors (Strahlschlaufenreaktor) mit gekoppeltem Hydrodynamik-, Stofftransport- und Reaktionsmodell einer katalytischen Hydrierung.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>Strahlschlaufenreaktor <span class="sub">(Jet-Loop-Reaktor)</span></h1>
+      <div class="reaction">C₆H₅NO₂ + 3 H₂ <span class="arrow">→ Pd/C →</span> C₆H₅NH₂ + 2 H₂O&nbsp;&nbsp;·&nbsp;&nbsp;ΔH<sub>R</sub> = −545 kJ/mol&nbsp;&nbsp;·&nbsp;&nbsp;V<sub>L</sub> = 1 m³</div>
+    </div>
+    <div class="header-controls">
+      <label class="chk"><input type="checkbox" id="chk-labels" checked> Beschriftungen</label>
+      <button id="btn-model">Modell &amp; Korrelationen</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="left-panel">
+      <h2>Betriebsparameter</h2>
+      <div id="params"></div>
+      <h2>Betriebszustand</h2>
+      <div id="warnings"></div>
+    </aside>
+
+    <section id="viewport-wrap">
+      <div id="viewport"></div>
+      <div id="tooltip"></div>
+      <div id="viewport-hint">Drehen: Ziehen · Zoom: Scrollen · Komponenten anklicken für Details<br>
+        <span class="dim">Darstellung: Blasen ~10× vergrößert, Strömung 3× Zeitraffer</span></div>
+    </section>
+
+    <aside id="right-panel">
+      <h2>Berechnete Größen</h2>
+      <div id="results"></div>
+      <div class="res-group">
+        <h3>Batch-Umsatzverlauf</h3>
+        <canvas id="chart"></canvas>
+      </div>
+    </aside>
+  </main>
+
+  <div id="info-panel">
+    <div id="info-head">
+      <h2 id="info-title"></h2>
+      <button id="info-close">✕</button>
+    </div>
+    <div id="info-body"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
